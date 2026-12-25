@@ -26,5 +26,9 @@ jobs:
       run: dotnet test --no-build --verbosity normal
     - name: Docker build and smoke test
       run: |
-        docker build -t myapp .
-        docker run --rm myapp
+        docker build -t atlas-mcp-server:latest .
+        docker run -d --name atlas-mcp-server --rm -p 3001:8080 atlas-mcp-server:latest
+        sleep 5
+        curl -f http://localhost:3001/healthz || exit 1
+        docker stop atlas-mcp-server
+        docker rm atlas-mcp-server
