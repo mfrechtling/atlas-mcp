@@ -17,10 +17,21 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: 11.0.x
     - name: Restore dependencies
       run: dotnet restore
     - name: Build
       run: dotnet build --no-restore
     - name: Test
       run: dotnet test --no-build --verbosity normal
+    - name: Docker build and smoke test
+      run: |
+        docker build -t atlas-mcp-server:latest .
+        docker run -d --name atlas-mcp-server --rm -p 3001:8080 atlas-mcp-server:latest
+        sleep 5
+        response=$(curl -fsS http://localhost:3001/healthz) || exit 1
+        if [ "$response" != '"Healthy"' ]; then
+          echo "Unexpected health response: $response" >&2
+          exit 1
+        fi
+        docker stop atlas-mcp-server
