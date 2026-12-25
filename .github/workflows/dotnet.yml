@@ -29,6 +29,9 @@ jobs:
         docker build -t atlas-mcp-server:latest .
         docker run -d --name atlas-mcp-server --rm -p 3001:8080 atlas-mcp-server:latest
         sleep 5
-        curl -f http://localhost:3001/healthz || exit 1
+        response=$(curl -fsS http://localhost:3001/healthz) || exit 1
+        if [ "$response" != '"Healthy"' ]; then
+          echo "Unexpected health response: $response" >&2
+          exit 1
+        fi
         docker stop atlas-mcp-server
-        docker rm atlas-mcp-server
