@@ -5,8 +5,8 @@ namespace atlas.mcp.tests.unit;
 [TestFixture]
 public class StatusToolTests
 {
-
     private StatusTool _statusTool = null!;
+
     [SetUp]
     public void Setup()
     {
