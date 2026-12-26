@@ -1,2 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\atlas.core\atlas.core.csproj" />
+  </ItemGroup>
 </Project>
