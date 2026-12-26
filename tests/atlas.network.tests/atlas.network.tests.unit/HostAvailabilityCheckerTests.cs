@@ -34,7 +34,7 @@ public class HostAvailabilityCheckerTests
         Assert.IsNotNull(response);
         Assert.Multiple(() =>
         {
-            Assert.AreEqual(IPAddress.Loopback, response.Address);
+            Assert.AreEqual(IPAddress.Loopback.ToString(), response.IpAddress);
             Assert.IsTrue(response.IsAvailable);
             Assert.That(response.RoundTripTime, Is.GreaterThanOrEqualTo(TimeSpan.Zero)); 
             Assert.IsNull(response.ErrorMessage);
@@ -48,7 +48,7 @@ public class HostAvailabilityCheckerTests
         Assert.IsNotNull(response);
         Assert.Multiple(() =>
         {
-            Assert.AreEqual(IPAddress.Parse("192.0.2.1"), response.Address);
+            Assert.AreEqual("192.0.2.1", response.IpAddress);
             Assert.IsFalse(response.IsAvailable);
             Assert.AreEqual(TimeSpan.Zero, response.RoundTripTime);
             Assert.IsNotNull(response.ErrorMessage);

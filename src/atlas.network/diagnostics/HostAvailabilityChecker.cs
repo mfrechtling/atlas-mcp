@@ -14,7 +14,7 @@ public class HostAvailabilityChecker : IHostAvailabilityChecker
         {
             var reply = await ping.SendPingAsync(ipAddress, TimeSpan.FromSeconds(2), null, null, cancellationToken);
             return new HostAvailabilityResponse(
-                ipAddress,
+                ipAddress.ToString(),
                 reply.Status == IPStatus.Success,
                 reply.Status == IPStatus.Success ? TimeSpan.FromMilliseconds(reply.RoundtripTime) : TimeSpan.Zero,
                 ErrorMessage: reply.Status == IPStatus.Success ? null : reply.Status.ToString()
@@ -27,7 +27,7 @@ public class HostAvailabilityChecker : IHostAvailabilityChecker
         catch (PingException ex)
         {
             return new HostAvailabilityResponse(
-                Address: ipAddress,
+                IpAddress: ipAddress.ToString(),
                 IsAvailable: false,
                 RoundTripTime: TimeSpan.Zero,
                 ErrorMessage: ex.Message

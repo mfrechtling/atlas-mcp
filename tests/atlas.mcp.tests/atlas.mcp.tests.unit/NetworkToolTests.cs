@@ -23,16 +23,16 @@ public class NetworkToolTests
     {
         _hostAvailabilityChecker.Setup(x => x.CheckHostAvailabilityWithICMPAsync(It.IsAny<System.Net.IPAddress>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new HostAvailabilityResponse(
-                System.Net.IPAddress.Loopback,
+                System.Net.IPAddress.Loopback.ToString(),
                 true,
                 TimeSpan.FromMilliseconds(100),
                 null
             ));
-        var response = _networkTool.CheckHostAvailabilityWithICMPAsync(System.Net.IPAddress.Loopback, default).Result;
+        var response = _networkTool.CheckHostAvailabilityWithICMPAsync("127.0.0.1", default).Result;
         Assert.Multiple(() =>
         {
             Assert.IsNotNull(response);
-            Assert.AreEqual(System.Net.IPAddress.Loopback, response.Address);
+            Assert.AreEqual(System.Net.IPAddress.Loopback.ToString(), response.IpAddress);
             Assert.IsTrue(response.IsAvailable);
             Assert.AreEqual(TimeSpan.FromMilliseconds(100), response.RoundTripTime);
             Assert.IsNull(response.ErrorMessage);
@@ -48,7 +48,16 @@ public class NetworkToolTests
             .ThrowsAsync(new OperationCanceledException());
         await Assert.ThrowsAsync<OperationCanceledException>(async () =>
         {
-            await _networkTool.CheckHostAvailabilityWithICMPAsync(System.Net.IPAddress.Loopback, cts.Token);
+            await _networkTool.CheckHostAvailabilityWithICMPAsync("127.0.0.1", cts.Token);
         });
-    }   
+    }
+
+    [Test]
+    public async Task CheckHostAvailabilityWithICMPAsync_InvalidIPAddress_ThrowsFormatException()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(async () =>
+        {
+            await _networkTool.CheckHostAvailabilityWithICMPAsync("invalid_ip", default);
+        });
+    }
 }

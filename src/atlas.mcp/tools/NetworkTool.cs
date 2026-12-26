@@ -19,8 +19,12 @@ public class NetworkTool
     
     [McpServerTool(Name = "check_host_availability_async", UseStructuredContent = true)]
     [Description("Checks the availability of a host by its IP address asynchronously.")]
-    public async Task<HostAvailabilityResponse> CheckHostAvailabilityWithICMPAsync(IPAddress ipAddress, CancellationToken cancellationToken)
+    public async Task<HostAvailabilityResponse> CheckHostAvailabilityWithICMPAsync(string ipAddress, CancellationToken cancellationToken = default)
     {
-        return await _hostAvailabilityChecker.CheckHostAvailabilityWithICMPAsync(ipAddress, cancellationToken);
+        if (!IPAddress.TryParse(ipAddress, out _))
+        {
+            throw new ArgumentException("Invalid IP address format.", nameof(ipAddress));
+        }
+        return await _hostAvailabilityChecker.CheckHostAvailabilityWithICMPAsync(IPAddress.Parse(ipAddress), cancellationToken);
     }
 }
