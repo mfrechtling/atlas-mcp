@@ -1,19 +1,10 @@
+using atlas.core.models;
 using ModelContextProtocol.Server;
 using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.InteropServices;
 
 namespace atlas.mcp.tools;
-
-public record StatusResponse(
-    string Status, 
-    string ServerName, 
-    string ServerVersion, 
-    DateTimeOffset TimeStampUtc, 
-    TimeSpan Uptime, 
-    string Hostname, 
-    string Framework
-);
 
 [McpServerToolType]
 public class StatusTool

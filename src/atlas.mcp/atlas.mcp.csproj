@@ -1,7 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <PackageReference Include="ModelContextProtocol.AspNetCore"/>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\atlas.core\atlas.core.csproj" />
+    <ProjectReference Include="..\atlas.network\atlas.network.csproj" />
   </ItemGroup>
 
 </Project>
