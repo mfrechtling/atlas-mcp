@@ -2,9 +2,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
+ARG VERSION=0.0.0-local
+
 COPY . .
 RUN dotnet restore
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish -c Release -o /app/publish /p:Version=$VERSION
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
