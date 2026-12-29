@@ -5,8 +5,12 @@ WORKDIR /src
 ARG VERSION=0.0.0-local
 
 COPY . .
-RUN dotnet restore
-RUN dotnet publish -c Release -o /app/publish /p:Version=$VERSION
+RUN dotnet restore "src/Atlas.Mcp/Atlas.Mcp.csproj"
+RUN dotnet publish "src/Atlas.Mcp/Atlas.Mcp.csproj" \
+    -c Release \
+    -o /app/publish \
+    --no-restore \
+    /p:Version=${VERSION:-0.0.0-local}
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
