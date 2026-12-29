@@ -5,8 +5,8 @@ WORKDIR /src
 ARG VERSION=0.0.0-local
 
 COPY . .
-RUN dotnet restore "Atlas.Mcp/Atlas.Mcp.csproj"
-RUN dotnet publish "Atlas.Mcp/Atlas.Mcp.csproj" \
+RUN dotnet restore "src/Atlas.Mcp/Atlas.Mcp.csproj"
+RUN dotnet publish "src/Atlas.Mcp/Atlas.Mcp.csproj" \
     -c Release \
     -o /app/publish \
     --no-restore \
